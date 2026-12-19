@@ -1,5 +1,9 @@
 # SurroundCube
 
+
+<img width="640" height="480" alt="live_fire" src="https://github.com/user-attachments/assets/8d56560d-5aaa-43b2-ad8f-2e242a46122c" />
+
+
 5.1 surround from a GameCube. SurroundCube sends DTS from the console's
 digital AV port, through an HDMI adapter, to a surround receiver: it plays
 DTS music and DTS CD rips, has a speaker test, and mixes and encodes surround
