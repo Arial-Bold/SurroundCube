@@ -23,6 +23,10 @@ files like that, bit for bit, and tells you what's inside each one.
 
 ## Screens
 
+
+<img width="640" height="480" alt="music_playing" src="https://github.com/user-attachments/assets/199605ae-07c2-4c5b-857a-e68f7a21fc92" />
+
+
 The file screen has two tabs; L or R switches between them.
 
 **Test Files** lists the app's test files (the `dts` folder): the DTS 5.1
