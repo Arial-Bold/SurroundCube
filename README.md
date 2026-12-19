@@ -11,6 +11,12 @@ of sound. If every part of the chain passes the samples through untouched,
 the receiver finds the DTS stream and decodes it as 5.1. SurroundCube plays .wav
 files like that, bit for bit, and tells you what's inside each one.
 
+> [!WARNING]
+> **Protect your speakers and your ears.**
+>
+> - **Only play SurroundCube through a receiver or decoder that supports DTS.** Without one, a DTS stream plays as loud, harsh static that can damage speakers and hearing. Don't use a TV's own speakers, plain stereo speakers or headphones.
+> - **Turn your volume down low the first time you play anything.** If your adapter or receiver isn't compatible, you'll hear full-volume static instead of surround. Once your receiver shows DTS and the sound is clean, raise the volume as normal.
+
 ## Screens
 
 The file screen has two tabs; L or R switches between them.
