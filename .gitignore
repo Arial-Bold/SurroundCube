@@ -1,0 +1,9 @@
+build/
+*.elf
+*.dol
+*.map
+dts/
+pc/out/
+pc/sd:/
+pc/shots
+pc/wavtest
