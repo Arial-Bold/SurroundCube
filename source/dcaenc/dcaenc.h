@@ -56,5 +56,9 @@ int dcaenc_input_size(dcaenc_context c);
 int dcaenc_output_size(dcaenc_context c);
 int dcaenc_convert_s32(dcaenc_context c, const int32_t *input, uint8_t *output);
 int dcaenc_destroy(dcaenc_context c, uint8_t *output);
+/* DCAENC_FLOAT_QMF builds: write the frame's 512 samples (+-1.0 full scale) into each channel's plane, in
+ * dcaenc's channel order, then convert. */
+float *dcaenc_input_f32(dcaenc_context c, int ch);
+int dcaenc_convert_f32(dcaenc_context c, uint8_t *output);
 
 #endif

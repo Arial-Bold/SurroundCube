@@ -220,14 +220,11 @@ static bool decode_more(void) {
     return true;
 }
 
-static inline int32_t to_s32(float v) {
-    if (v > 0.99f) v = 0.99f;
-    if (v < -0.99f) v = -0.99f;
-    return (int32_t)(v * 2147483647.0f);
+static inline float limit(float v) {
+    return v > 0.99f ? 0.99f : v < -0.99f ? -0.99f : v;
 }
 
 uint32_t transcode_read(uint8_t *dst, uint32_t frames) {
-    static int32_t pcm[OUT_FRAME * CH];
     uint32_t done = 0;
     while (open_ && done + OUT_FRAME <= frames) {
         double t0 = now_ms();
@@ -235,11 +232,14 @@ uint32_t transcode_read(uint8_t *dst, uint32_t frames) {
         while (fifo_n < OUT_FRAME && (more = decode_more())) {}
         if (fifo_n == 0 && !more) break;
         uint32_t n = fifo_n < OUT_FRAME ? fifo_n : OUT_FRAME;
-        for (uint32_t i = 0; i < OUT_FRAME; i++)
-            for (int c = 0; c < CH; c++) pcm[i * CH + c] = i < n ? to_s32(fifo[c][i]) : 0;
-        for (int c = 0; c < CH; c++) memmove(fifo[c], fifo[c] + n, (fifo_n - n) * sizeof(float));
+        for (int c = 0; c < CH; c++) {
+            float *in = dcaenc_input_f32(enc, c);   /* the encoder's own input: no copy, no conversion */
+            for (uint32_t i = 0; i < n; i++) in[i] = limit(fifo[c][i]);
+            for (uint32_t i = n; i < OUT_FRAME; i++) in[i] = 0;
+            memmove(fifo[c], fifo[c] + n, (fifo_n - n) * sizeof(float));
+        }
         fifo_n -= n;
-        int bytes = dcaenc_convert_s32(enc, pcm, dst + done * 4);
+        int bytes = dcaenc_convert_f32(enc, dst + done * 4);
         if (bytes < 2048) memset(dst + done * 4 + bytes, 0, (size_t)(2048 - bytes));
         done += OUT_FRAME;
         frame_ms[frame_count % STAT_N] = (float)(now_ms() - t0);
