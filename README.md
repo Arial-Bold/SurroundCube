@@ -102,6 +102,52 @@ surround in Propeller Arena):
   sample rate converter, which breaks DTS), so DTS CD rips are converted as
   they play. Other rates (32 kHz, 96 kHz) can't be played.
 
+## How DTS gets through HDMI
+
+DTS is compressed 5.1 sound, sent as a run of small blocks of data called
+frames. A digital audio link such as S/PDIF or HDMI can carry those frames in
+the space meant for ordinary stereo sound. What changes from one device to the
+next is how the receiver finds out that it's getting DTS and not music.
+
+<img src="docs/dts-over-hdmi.svg" width="830" alt="Usually a player labels the HDMI audio as not PCM and puts a header before each DTS frame, so the receiver knows to decode it. SurroundCube's DTS frames leave through a GCVideo HDMI adapter labelled as PCM stereo, with no header, so the receiver has to spot the DTS by itself.">
+
+*Each bar is one DTS frame's worth of the signal: 512 stereo samples, 2048
+bytes, 10.7 ms. Not to scale.*
+
+**The usual way.** A Blu-ray player or PC sending a DTS track (a "bitstream")
+does two things: it labels the audio as "not PCM", and it packs each DTS frame
+the way the IEC 61937 standard describes, with a short header in front. The
+receiver knows what it has before it decodes anything.
+
+**SurroundCube's way.** The GameCube only knows how to send stereo PCM, and
+GCVideo adapters always label their audio as PCM. The app can't change that
+label. So it fills the stereo samples with DTS frames, and the receiver has to
+recognise them by the sync word that starts every frame. Many receivers check
+for this because DTS music CDs work the same way: a CD player also thinks it's
+playing ordinary stereo.
+
+That's also why the warning at the top matters. A device that doesn't spot the
+DTS believes the label and plays the data as if it were sound, which is loud
+static.
+
+| Term | What it means |
+| --- | --- |
+| **PCM** | Plain uncompressed sound: a list of sample values. The GameCube sends two channels of 16-bit samples at 48 kHz. |
+| **DTS frame** | One block of compressed 5.1 sound. Here it holds 512 samples per channel (10.7 ms) in up to 2048 bytes, about 1.5 Mbps. |
+| **DTS in PCM** | DTS frames stored where the stereo samples would be, still labelled as PCM. DTS music CDs do this, and so does SurroundCube. |
+| **Sync word** | The fixed value that starts every DTS frame (`7FFE8001` in 16-bit form). The receiver looks for it, repeating at a steady distance. |
+| **IEC 60958** | The standard for the two-channel digital audio signal used by S/PDIF, which HDMI carries too. |
+| **Channel status** | Extra bits sent along with IEC 60958 audio. One of them says whether the samples are PCM: the "label" in the picture. |
+| **IEC 61937** | The standard for putting compressed audio inside an IEC 60958 signal. Each frame becomes a burst: a header of four 16-bit words, the frame, then zeros. |
+| **IEC 61937-5** | The part of that standard for DTS. It sets the burst types for DTS frames of 512, 1024 and 2048 samples. |
+| **Burst header** | The four words `Pa Pb Pc Pd`. `Pa` and `Pb` are always `F872 4E1F`, `Pc` says what kind of data follows, and `Pd` how long it is. |
+| **Bit-perfect** | Every bit arrives unchanged. Any volume change, mixing or resampling on the way destroys the DTS. |
+
+SurroundCube uses both kinds of packing. The speaker test, Live DTS and
+converted CD rips go out as plain DTS frames, as in the picture. A .dts file
+without padding is wrapped in IEC 61937 bursts as it plays, so its header is
+there, but the adapter still labels it as PCM.
+
 ## If the receiver doesn't show DTS
 
 1. Static instead of DTS means something along the way is changing the samples:

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 576" role="img" aria-labelledby="t d" font-family="'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">DTS over HDMI: the usual way and SurroundCube's way</title>
+<desc id="d">Usually a player labels the HDMI audio as not PCM and puts a header before each DTS frame, so the receiver knows to decode it. SurroundCube's DTS frames leave the GameCube through a GCVideo HDMI adapter labelled as PCM stereo with no header, so the receiver has to spot the DTS by itself.</desc>
+<rect width="900" height="576" rx="16" fill="#0e1022"/>
+<rect x="16" y="16" width="868" height="264" rx="12" fill="#171a36" stroke="#3a4172" stroke-width="2"/>
+<text x="36" y="52" font-size="22" fill="#eef1f6" text-anchor="start" font-weight="700">How DTS usually travels</text>
+<rect x="36" y="80" width="176" height="172" rx="8" fill="#0e1022" stroke="#3a4172" stroke-width="2"/>
+<text x="124" y="160" font-size="18" fill="#eef1f6" text-anchor="middle" font-weight="700">Blu-ray player</text>
+<text x="124" y="186" font-size="17" fill="#b4bee6" text-anchor="middle">or PC</text>
+<rect x="676" y="80" width="188" height="172" rx="8" fill="#0e1022" stroke="#3a4172" stroke-width="2"/>
+<text x="770" y="114" font-size="18" fill="#eef1f6" text-anchor="middle" font-weight="700">Receiver</text>
+<text x="770" y="146" font-size="17" fill="#b4bee6" text-anchor="middle">Reads the label</text>
+<text x="770" y="171" font-size="17" fill="#b4bee6" text-anchor="middle">and the header,</text>
+<text x="770" y="196" font-size="17" fill="#b4bee6" text-anchor="middle">then decodes 5.1</text>
+<text x="444" y="98" font-size="17" fill="#b4bee6" text-anchor="middle">HDMI cable carries</text>
+<rect x="300" y="110" width="288" height="38" rx="19" fill="#0e1022" stroke="#ffd86a" stroke-width="2"/>
+<text x="444" y="135" font-size="18" fill="#ffd86a" text-anchor="middle" font-weight="700">Label: “not PCM”</text>
+<rect x="232" y="168" width="116" height="48" rx="4" fill="#ffd86a" stroke="#ffd86a" stroke-width="2"/>
+<text x="290" y="198" font-size="17" fill="#0e1022" text-anchor="middle" font-weight="700">Header</text>
+<rect x="348" y="168" width="212" height="48" rx="4" fill="#33407e" stroke="#3a4172" stroke-width="2"/>
+<text x="454" y="198" font-size="17" fill="#eef1f6" text-anchor="middle" font-weight="700">DTS frame</text>
+<rect x="560" y="168" width="96" height="48" rx="4" fill="#0e1022" stroke="#3a4172" stroke-width="2"/>
+<text x="608" y="198" font-size="17" fill="#b4bee6" text-anchor="middle">Padding</text>
+<path d="M232 236H646" stroke="#b4bee6" stroke-width="2"/><path d="M644 229l14 7-14 7z" fill="#b4bee6"/>
+<rect x="16" y="296" width="868" height="264" rx="12" fill="#171a36" stroke="#3a4172" stroke-width="2"/>
+<text x="36" y="332" font-size="22" fill="#eef1f6" text-anchor="start" font-weight="700">How SurroundCube sends it</text>
+<rect x="36" y="360" width="176" height="56" rx="8" fill="#0e1022" stroke="#3a4172" stroke-width="2"/>
+<text x="124" y="394" font-size="18" fill="#eef1f6" text-anchor="middle" font-weight="700">GameCube</text>
+<path d="M124 418V438" stroke="#b4bee6" stroke-width="2"/><path d="M118 436h12l-6 10z" fill="#b4bee6"/>
+<rect x="36" y="448" width="176" height="84" rx="8" fill="#0e1022" stroke="#3a4172" stroke-width="2"/>
+<text x="124" y="482" font-size="18" fill="#eef1f6" text-anchor="middle" font-weight="700">HDMI adapter</text>
+<text x="124" y="508" font-size="17" fill="#b4bee6" text-anchor="middle">(GCVideo)</text>
+<rect x="676" y="360" width="188" height="172" rx="8" fill="#0e1022" stroke="#3a4172" stroke-width="2"/>
+<text x="770" y="394" font-size="18" fill="#eef1f6" text-anchor="middle" font-weight="700">Receiver</text>
+<text x="770" y="426" font-size="17" fill="#b4bee6" text-anchor="middle">Is told it’s PCM.</text>
+<text x="770" y="451" font-size="17" fill="#b4bee6" text-anchor="middle">Has to spot the</text>
+<text x="770" y="476" font-size="17" fill="#b4bee6" text-anchor="middle">DTS by itself,</text>
+<text x="770" y="501" font-size="17" fill="#b4bee6" text-anchor="middle">then decodes 5.1</text>
+<text x="444" y="378" font-size="17" fill="#b4bee6" text-anchor="middle">HDMI cable carries</text>
+<rect x="300" y="390" width="288" height="38" rx="19" fill="#0e1022" stroke="#ffd86a" stroke-width="2"/>
+<text x="444" y="415" font-size="18" fill="#ffd86a" text-anchor="middle" font-weight="700">Label: “PCM stereo”</text>
+<rect x="232" y="448" width="328" height="48" rx="4" fill="#33407e" stroke="#3a4172" stroke-width="2"/>
+<text x="396" y="478" font-size="17" fill="#eef1f6" text-anchor="middle" font-weight="700">DTS frame</text>
+<rect x="560" y="448" width="96" height="48" rx="4" fill="#0e1022" stroke="#3a4172" stroke-width="2"/>
+<text x="608" y="478" font-size="17" fill="#b4bee6" text-anchor="middle">Padding</text>
+<path d="M232 516H646" stroke="#b4bee6" stroke-width="2"/><path d="M644 509l14 7-14 7z" fill="#b4bee6"/>
+</svg>
