@@ -3,7 +3,7 @@
 #include <stdbool.h>
 #include "wavinfo.h"
 
-#define DC_VERSION "1.0"
+#define DC_VERSION "1.1"
 
 typedef enum { SCR_FILES, SCR_SPEAKERS, SCR_LIVE } ScreenId;
 

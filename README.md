@@ -36,9 +36,9 @@ speaker test.
 .aiff, 44.1 kHz) and .dts files. A DTS CD rip is converted to 48 kHz DTS as it
 plays: the GameCube decodes each DTS frame, resamples the 5.1 sound from
 44.1 to 48 kHz and encodes it to DTS again, using about 33% of the CPU
-(measured on the console; 53% in version 1.0). While one plays, the bar at the bottom shows what
-the conversion costs. DTS tracks that are already 48 kHz play bit for bit with
-no conversion.
+(measured on the console; 53% in version 1.0). While one plays, the bar at the
+bottom shows what the conversion costs. DTS tracks that are already 48 kHz play
+bit for bit with no conversion.
 
 On both tabs a .dts file
 (a DTS track from a DVD or Blu-ray, or a DTS test clip) plays as it is, with no
