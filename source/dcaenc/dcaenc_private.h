@@ -24,6 +24,12 @@
 #include <stdint.h>
 #include "softfloat.h"
 #define DCAENC_MAX_CHANNELS 6
+/* The finest quantization step used (the format allows 26). Above 14 a
+ * Marantz NR1710 decodes dcaenc's streams with heavy static, although
+ * software decoders play them fine; at 14 it plays them cleanly. */
+#ifndef DCAENC_MAX_ABITS
+#define DCAENC_MAX_ABITS 14
+#endif
 
 /* The standard allows up to 4 subsubframes per subframe,
  * but more than 2 don't fit in MPEG program stream at 1536 kbps
@@ -42,7 +48,11 @@ struct dcaenc_context_s {
 	int frame_bits;
 	const int32_t *band_interpolation;
 	const int32_t *band_spectrum;
+#ifdef DCAENC_FLOAT_QMF
+	float xf[DCAENC_MAX_CHANNELS][1024] __attribute__((aligned(32)));   /* per channel: the previous frame, then this one */
+#else
 	int32_t pcm_history[512][DCAENC_MAX_CHANNELS];
+#endif
 /*	int32_t subband_history[???][???][DCAENC_MAX_CHANNELS]; */
 
 	/* usage: subband_samples[sample][band][channel], peak[band][channel] */
@@ -65,6 +75,15 @@ struct dcaenc_context_s {
 	int32_t worst_quantization_noise;
 	int32_t worst_noise_ever;
 	int consumed_bits;
+	int32_t snr_base[32 * DCAENC_MAX_CHANNELS];   /* peak less masking, channel * 32 + band */
+	/* tables built at create: the step for each signal-to-mask ratio, the loudest peak each scale factor
+	 * takes at each step (see dcaenc.c), and in float builds the two filter windows */
+	unsigned char snr_abits[1312];
+	int16_t scale_fit[(DCAENC_MAX_ABITS > 11 ? DCAENC_MAX_ABITS : 11) + 1][128];
+#ifdef DCAENC_FLOAT_QMF
+	float qmf_win[512] __attribute__((aligned(32)));
+	float lfe_win[512] __attribute__((aligned(32)));
+#endif
 
 	uint32_t word;
 	int wbits;

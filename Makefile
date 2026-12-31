@@ -18,9 +18,9 @@ SOURCES		:=	source source/dcaenc source/dcadec
 DATA		:=
 INCLUDES	:=	source source/dcaenc source/dcadec
 
-# DCAENC_FAST: the live encoder's light build of dcaenc (see source/dcaenc)
+# DCAENC_FAST, DCAENC_FLOAT_QMF: the live encoder's light build of dcaenc (see source/dcaenc)
 CFLAGS	=	-g -O2 -Wall -std=gnu11 -ffunction-sections -fdata-sections $(MACHDEP) $(INCLUDE) \
-		-DDCAENC_FAST -DNDEBUG
+		-DDCAENC_FAST -DDCAENC_FLOAT_QMF -DNDEBUG -ffp-contract=fast -fno-math-errno
 CXXFLAGS	=	$(CFLAGS)
 LDFLAGS	=	-g $(MACHDEP) -Wl,--gc-sections -Wl,-Map,$(notdir $@).map
 

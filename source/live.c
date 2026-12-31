@@ -6,7 +6,8 @@
  *    within about 50 ms;
  *  - the mix is plain float maths, a few dozen operations per sample;
  *  - the encoder is dcaenc built with DCAENC_FAST (a light masking model,
- *    one-instruction multiplies, no 230 KB of psychoacoustic tables) and
+ *    one-instruction multiplies, no 230 KB of psychoacoustic tables),
+ *    DCAENC_FLOAT_QMF (the filter banks in paired singles) and
  *    DCAENC_MAX_ABITS 14 (the step size receivers decode cleanly);
  *  - every frame is timed, so the cost is shown on screen, measured on the
  *    console itself.
@@ -100,16 +101,16 @@ static void pan(float x, float y, float g[S_N]) {
     g[S_LFE] = 1;   /* the subwoofer isn't placed */
 }
 
-static inline int32_t to_s32(float v) {
-    if (v > 0.98f) v = 0.98f;
-    if (v < -0.98f) v = -0.98f;
-    return (int32_t)(v * 2147483647.0f);
+static inline float limit(float v) {
+    return v > 0.98f ? 0.98f : v < -0.98f ? -0.98f : v;
 }
 
 /* One DTS frame: mix 512 samples of 5.1 and encode them. dst gets 512
  * stereo frames of .wav-style samples (the DTS frame, then zeros). */
 static void make_frame(uint8_t *dst) {
-    static int32_t pcm[FRAME * 6];
+    /* mixed straight into the encoder's input, one plane per channel: C, L, R, SL, SR, LFE */
+    float *pc = dcaenc_input_f32(enc, 0), *pl = dcaenc_input_f32(enc, 1), *pr = dcaenc_input_f32(enc, 2);
+    float *psl = dcaenc_input_f32(enc, 3), *psr = dcaenc_input_f32(enc, 4), *plfe = dcaenc_input_f32(enc, 5);
     float tgt[S_N];
     float x = want_x, y = want_y, th = want_throttle;
     pan(x, y, tgt);
@@ -165,14 +166,12 @@ static void make_frame(uint8_t *dst) {
         }
 
         float v = s * amp + gun * (0.55f + 0.45f * amp / 0.5f);
-        /* dcaenc's order: C, L, R, SL, SR, LFE */
-        int32_t *o = &pcm[n * 6];
-        o[0] = to_s32(v * g[S_C]);
-        o[1] = to_s32(v * g[S_FL]);
-        o[2] = to_s32(v * g[S_FR]);
-        o[3] = to_s32(v * g[S_SL]);
-        o[4] = to_s32(v * g[S_SR]);
-        o[5] = to_s32(lfe_lp * amp * lfe_level * 1.5f + thump * 0.8f);
+        pc[n] = limit(v * g[S_C]);
+        pl[n] = limit(v * g[S_FL]);
+        pr[n] = limit(v * g[S_FR]);
+        psl[n] = limit(v * g[S_SL]);
+        psr[n] = limit(v * g[S_SR]);
+        plfe[n] = limit(lfe_lp * amp * lfe_level * 1.5f + thump * 0.8f);
 
         for (int i = 0; i < S_N; i++) g[i] += dg[i];
         amp += damp;
@@ -184,7 +183,7 @@ static void make_frame(uint8_t *dst) {
     /* for the screen: how much of the plane each speaker carries, brighter with throttle */
     for (int i = 0; i < S_N; i++) level_out[i] = (i == S_LFE ? lfe_level * 0.8f : tgt[i]) * (0.75f + 0.25f * th);
 
-    int n = dcaenc_convert_s32(enc, pcm, dst);
+    int n = dcaenc_convert_f32(enc, dst);
     if (n < 2048) memset(dst + n, 0, (size_t)(2048 - n));
 }
 

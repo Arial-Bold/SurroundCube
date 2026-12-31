@@ -35,8 +35,8 @@ speaker test.
 **Music** lists your own music (the `music` folder): DTS CD rips (.wav or
 .aiff, 44.1 kHz) and .dts files. A DTS CD rip is converted to 48 kHz DTS as it
 plays: the GameCube decodes each DTS frame, resamples the 5.1 sound from
-44.1 to 48 kHz and encodes it to DTS again, using about 53% of the CPU
-(measured on the console). While one plays, the bar at the bottom shows what
+44.1 to 48 kHz and encodes it to DTS again, using about 33% of the CPU
+(measured on the console; 53% in version 1.0). While one plays, the bar at the bottom shows what
 the conversion costs. DTS tracks that are already 48 kHz play bit for bit with
 no conversion.
 
@@ -84,9 +84,10 @@ surround in Propeller Arena):
 - The mix is plain float maths, a few dozen operations per sample.
 - The encoder is dcaenc (`source/dcaenc`, LGPL 2.1, see `COPYING.LGPL`) built
   with `DCAENC_FAST`: a light masking model worked out from each band's peak
-  instead of ten 512-point FFTs a frame, and the filter banks' multiplies done
-  with the PowerPC's one-instruction `mulhw`. About 3x faster than stock
-  dcaenc, and its 230 KB of psychoacoustic tables are left out.
+  instead of ten 512-point FFTs a frame; and `DCAENC_FLOAT_QMF`: the filter
+  banks in floats, two at a time with the GameCube's paired singles, with a
+  fast transform (`tools/dts_gen_dct.py`) in place of a 32x32 matrix. More
+  than 3x faster than stock dcaenc, and its 230 KB of psychoacoustic tables are left out.
 - `DCAENC_MAX_ABITS 14` keeps the quantization steps where receivers decode
   them cleanly (see below).
 

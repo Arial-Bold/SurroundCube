@@ -1,7 +1,7 @@
 # PC test build (no devkitPPC needed): runs SurroundCube on a PC, drawing
 # through gxemu.c, for screenshots, and checks the .wav detection.
 SRC = ../source
-CFLAGS = -O1 -g -Wall -Wextra -Wno-unused-parameter -Wno-sign-compare -Wno-missing-field-initializers -I inc -I $(SRC) -I $(SRC)/dcaenc -I $(SRC)/dcadec -DPC_TEST -DDCAENC_FAST -DNDEBUG
+CFLAGS = -O1 -g -Wall -Wextra -Wno-unused-parameter -Wno-sign-compare -Wno-missing-field-initializers -I inc -I $(SRC) -I $(SRC)/dcaenc -I $(SRC)/dcadec -DPC_TEST -DDCAENC_FAST -DDCAENC_FLOAT_QMF -DNDEBUG
 APP = $(filter-out $(SRC)/dolload.c, $(wildcard $(SRC)/*.c)) $(wildcard $(SRC)/dcaenc/*.c) $(wildcard $(SRC)/dcadec/*.c)
 all: shots wavtest dtstest livetest tctest
 shots: shots.c gxemu.c dolstub.c $(APP)
